@@ -56,15 +56,12 @@ export const SegmentTimeline: React.FC<SegmentTimelineProps> = ({
   if (isAnalyzing) {
     return (
       <div className="space-y-4 p-5" aria-busy="true" aria-label="Sedang menganalisis video">
-        <div className="h-6 w-2/3 animate-pulse rounded bg-white/[0.06]" />
+        <div className="h-5 w-2/3 animate-pulse rounded bg-white/[0.08]" />
         {[1, 2, 3].map((row) => (
-          <div
-            key={row}
-            className="space-y-2.5 border-b border-white/[0.07] pb-4"
-          >
-            <div className="h-4 w-36 animate-pulse rounded bg-white/[0.06]" />
-            <div className="h-3.5 w-full animate-pulse rounded bg-white/[0.04]" />
-            <div className="h-16 w-full animate-pulse rounded-lg bg-white/[0.05]" />
+          <div key={row} className="space-y-2.5 border-b border-white/[0.07] pb-4">
+            <div className="h-4 w-32 animate-pulse rounded bg-white/[0.07]" />
+            <div className="h-3.5 w-full animate-pulse rounded bg-white/[0.05]" />
+            <div className="h-16 w-full animate-pulse rounded-lg bg-white/[0.06]" />
           </div>
         ))}
       </div>
@@ -73,12 +70,12 @@ export const SegmentTimeline: React.FC<SegmentTimelineProps> = ({
 
   if (!script) {
     return (
-      <div className="flex min-h-[320px] flex-col items-center justify-center px-6 py-12 text-center">
-        <p className="font-display text-base font-semibold text-[#E2E8F0]">
-          Timeline segmen belum tersedia
+      <div className="flex min-h-[280px] flex-col items-center justify-center px-6 py-12 text-center">
+        <p className="font-display text-sm font-semibold text-white">
+          Timeline segmen masih kosong
         </p>
-        <p className="mt-1.5 max-w-xs text-sm leading-relaxed text-[#94A3B8]">
-          Unggah video lalu klik <span className="font-medium text-[#F1F5F9]">Analisis Video</span> agar Gemini menyusun naskah ber-timestamp otomatis.
+        <p className="mt-1.5 max-w-xs text-xs leading-relaxed text-[#94A3B8]">
+          Unggah video lalu klik <span className="font-medium text-white">Analisis Video</span> di bilah atas agar Gemini menyusun naskah ber-timestamp otomatis.
         </p>
       </div>
     );
@@ -90,8 +87,8 @@ export const SegmentTimeline: React.FC<SegmentTimelineProps> = ({
 
   return (
     <div className="flex flex-col">
-      {/* Editable Title & Summary Header */}
-      <div className="border-b border-white/[0.07] px-5 py-4">
+      {/* Editable Title & Metadata */}
+      <div className="border-b border-white/[0.08] px-5 py-3.5">
         <label htmlFor="script-title-input" className="sr-only">
           Judul naskah narasi
         </label>
@@ -100,10 +97,10 @@ export const SegmentTimeline: React.FC<SegmentTimelineProps> = ({
           type="text"
           value={script.title}
           onChange={(e) => onTitleChange(e.target.value)}
-          className="w-full bg-transparent font-display text-base font-semibold tracking-tight text-[#F1F5F9] placeholder-[#64748B] focus:outline-none"
+          className="w-full bg-transparent font-display text-sm font-semibold tracking-tight text-white placeholder-[#64748B] focus:outline-none"
           placeholder="Judul video..."
         />
-        <div className="mt-1 flex flex-wrap items-center gap-2 text-xs text-[#94A3B8]">
+        <div className="mt-1 flex flex-wrap items-center gap-2 text-[11px] text-[#94A3B8]">
           <span>Bahasa Indonesia</span>
           <span aria-hidden="true">·</span>
           <span className="font-mono tabular-nums">
@@ -115,15 +112,15 @@ export const SegmentTimeline: React.FC<SegmentTimelineProps> = ({
             <>
               <span aria-hidden="true">·</span>
               <span className="text-[#FDBA74] tabular-nums">
-                {readyWavCount} audio WAV siap
+                {readyWavCount} WAV siap
               </span>
             </>
           )}
         </div>
       </div>
 
-      {/* Scrollable Segment List */}
-      <div className="divide-y divide-white/[0.07] overflow-y-auto lg:max-h-[640px]">
+      {/* Segment Cards */}
+      <div className="divide-y divide-white/[0.08]">
         {script.segments.map((seg, idx) => {
           const isActive = activeSegmentId === seg.id;
           const pace = getSegmentPaceStatus(seg, tempo);
@@ -135,10 +132,9 @@ export const SegmentTimeline: React.FC<SegmentTimelineProps> = ({
             <article
               key={seg.id}
               className={`px-5 py-4 transition-colors ${
-                isActive ? 'bg-[#EA580C]/[0.07]' : 'hover:bg-white/[0.02]'
+                isActive ? 'bg-[#EA580C]/[0.1]' : 'hover:bg-white/[0.025]'
               }`}
             >
-              {/* Segment Top Row */}
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="flex flex-wrap items-center gap-2 text-xs">
                   <span
@@ -151,8 +147,7 @@ export const SegmentTimeline: React.FC<SegmentTimelineProps> = ({
                   <button
                     type="button"
                     onClick={() => onSeek(seg.start_sec)}
-                    className="font-mono text-xs font-medium text-[#E2E8F0] underline-offset-4 transition-colors hover:text-[#F97316] hover:underline tabular-nums whitespace-nowrap"
-                    title="Lompat ke awal segmen di pemutar video"
+                    className="font-mono text-xs font-medium text-white underline-offset-4 transition-colors hover:text-[#F97316] hover:underline tabular-nums whitespace-nowrap"
                   >
                     {formatTime(seg.start_sec)} – {formatTime(seg.end_sec)}
                   </button>
@@ -171,12 +166,10 @@ export const SegmentTimeline: React.FC<SegmentTimelineProps> = ({
                 </span>
               </div>
 
-              {/* Visual Summary */}
               <p className="mt-1.5 text-xs leading-relaxed text-[#94A3B8]">
                 {seg.visual_summary}
               </p>
 
-              {/* Editable Narration Textarea */}
               <label htmlFor={`seg-narration-${seg.id}`} className="sr-only">
                 Teks narasi segmen {idx + 1}
               </label>
@@ -187,18 +180,17 @@ export const SegmentTimeline: React.FC<SegmentTimelineProps> = ({
                 onChange={(e) =>
                   onUpdateSegment(seg.id, { narration: e.target.value })
                 }
-                placeholder="Tulis atau sunting teks narasi segmen ini..."
-                className="mt-2.5 w-full resize-y rounded-lg border border-white/[0.08] bg-[#0B0D11] px-3 py-2 text-sm leading-relaxed text-[#F1F5F9] placeholder-[#475569] focus:border-[#EA580C] focus:outline-none focus:ring-1 focus:ring-[#EA580C]"
+                placeholder="Sunting teks narasi segmen ini..."
+                className="mt-2.5 w-full resize-y rounded-lg border border-white/[0.1] bg-[#070a10] px-3 py-2 text-xs leading-relaxed text-white placeholder-[#475569] focus:border-[#EA580C] focus:outline-none focus:ring-1 focus:ring-[#EA580C]"
               />
 
-              {/* Per-segment Controls */}
               <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2">
                 <div className="flex flex-wrap items-center gap-2">
                   <button
                     type="button"
                     onClick={() => onGenerateSegmentAudio(seg)}
                     disabled={isGenerating || !seg.narration.trim()}
-                    className="inline-flex items-center gap-1.5 rounded-md border border-white/10 bg-[#1B212C] px-2.5 py-1.5 text-xs font-medium text-[#E2E8F0] transition-colors hover:bg-[#242D3D] disabled:cursor-not-allowed disabled:opacity-45 whitespace-nowrap"
+                    className="inline-flex items-center gap-1.5 rounded-md border border-white/12 bg-[#1a2231] px-2.5 py-1.5 text-xs font-medium text-white transition-colors hover:bg-[#242e42] disabled:cursor-not-allowed disabled:opacity-45 whitespace-nowrap"
                   >
                     {isGenerating ? (
                       <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -233,7 +225,7 @@ export const SegmentTimeline: React.FC<SegmentTimelineProps> = ({
                         {isAudioPlaying
                           ? 'Hentikan'
                           : audio.source === 'browser_speech'
-                            ? 'Putar (Browser)'
+                            ? 'Putar'
                             : `Putar${audio.durationSec ? ` (${audio.durationSec.toFixed(1)}d)` : ''}`}
                       </span>
                     </button>
@@ -277,7 +269,7 @@ export const SegmentTimeline: React.FC<SegmentTimelineProps> = ({
       </div>
 
       {/* Add Manual Segment */}
-      <div className="border-t border-white/[0.07] px-5 py-3">
+      <div className="border-t border-white/[0.08] px-5 py-3">
         <button
           type="button"
           onClick={onAddSegment}

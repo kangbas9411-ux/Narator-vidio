@@ -39,6 +39,16 @@ Aplikasi web berbasis React, TypeScript, Vite, dan Express untuk menganalisis vi
    npm start
    ```
 
+## Deploy Gratis dari GitHub & Pasang di HP
+
+Aplikasi ini sudah dilengkapi `render.yaml` dan dukungan **PWA (Progressive Web App)** agar bisa dipakai layar penuh di HP secara gratis:
+
+1. Sinkronkan proyek ini ke repositori **GitHub** Anda.
+2. Buat akun gratis di **Render** (`render.com`), pilih **New → Blueprint** (atau **Web Service**), lalu hubungkan repositori GitHub tersebut.
+3. Pada bagian **Environment Variables**, isi `GEMINI_API_KEY` dengan kunci Gemini API milik Anda (dari Google AI Studio).
+4. Setelah deploy selesai, buka URL `https://...onrender.com` lewat **Chrome (Android)** atau **Safari (iPhone)**.
+5. Ketuk tombol **Pasang** di dalam aplikasi (atau **Bagikan → Tambahkan ke Layar Utama** di Safari iPhone) agar ikon **Narrator** muncul di layar utama HP.
+
 ## Struktur Folder
 
 ```text
