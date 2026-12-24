@@ -41,13 +41,22 @@ Aplikasi web berbasis React, TypeScript, Vite, dan Express untuk menganalisis vi
 
 ## Deploy Gratis dari GitHub & Pasang di HP
 
-Aplikasi ini sudah dilengkapi `render.yaml` dan dukungan **PWA (Progressive Web App)** agar bisa dipakai layar penuh di HP secara gratis:
+Aplikasi ini sudah dilengkapi dukungan **PWA (Progressive Web App)** dan backend **Cloudflare Pages Functions** (`/functions/api/*`) sehingga **100% gratis tanpa kartu kredit**!
 
+### Opsi 1: Cloudflare Pages (Rekomendasi — Gratis Tanpa Kartu Kredit)
 1. Sinkronkan proyek ini ke repositori **GitHub** Anda.
-2. Buat akun gratis di **Render** (`render.com`), pilih **New → Blueprint** (atau **Web Service**), lalu hubungkan repositori GitHub tersebut.
-3. Pada bagian **Environment Variables**, isi `GEMINI_API_KEY` dengan kunci Gemini API milik Anda (dari Google AI Studio).
-4. Setelah deploy selesai, buka URL `https://...onrender.com` lewat **Chrome (Android)** atau **Safari (iPhone)**.
-5. Ketuk tombol **Pasang** di dalam aplikasi (atau **Bagikan → Tambahkan ke Layar Utama** di Safari iPhone) agar ikon **Narrator** muncul di layar utama HP.
+2. Buka **dash.cloudflare.com** → **Workers & Pages** → **Create** → **Pages** → **Connect to Git**, lalu pilih repositori GitHub Anda.
+3. Isi pengaturan build:
+   - **Framework preset:** `Vite`
+   - **Build command:** `npm run build`
+   - **Build output directory:** `dist`
+4. Setelah dibuat, buka **Settings → Variables and Secrets** → tambahkan **Secret** bernama `GEMINI_API_KEY` (isi kunci Gemini API Anda), lalu jalankan *Redeploy*.
+5. Buka URL `https://...pages.dev` di **Chrome (Android)** atau **Safari (iPhone)**, lalu ketuk **Pasang** / **Tambahkan ke Layar Utama**.
+   - *Catatan:* Di Cloudflare Pages gratis, batas ukuran unggahan video adalah **18 MB** (kompres/potong klip terlebih dahulu di HP jika lebih besar).
+
+### Opsi 2: Render / Node.js (`server.ts`, mendukung video hingga 200 MB)
+1. Gunakan `render.yaml` yang sudah tersedia (**New → Blueprint** di `render.com`).
+2. Tambahkan `GEMINI_API_KEY` pada **Environment Variables**.
 
 ## Struktur Folder
 
